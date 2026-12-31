@@ -1,76 +1,27 @@
 ---
+// One course. Every block is a row in a grid shared by all three courses,
+// so switching tabs never moves anything (see "One course" in global.css).
 import Text from './Text.astro';
 import { rupees } from '../lib/bundle.js';
-import bundles from '../data/bundles.json';
 const { course, site } = Astro.props;
-const pair = course.id !== 'mentorship';
-const find = (...ids) => bundles.find((b) => b.courses.join() === ids.join());
-const pairPrice = rupees(find('nakshatra-1', 'nakshatra-2').price);
-const withMentorship = find('mentorship', 'nakshatra-1').price;
 ---
 <article class="panel" id={course.id} aria-labelledby={`tab-${course.id}`}>
-  <div class="wrap">
-    <div class="lead">
-      <div>
-        <p class="course-name">{course.name}</p>
-        <h2>{course.headline}</h2>
-        <p class="intro">{course.intro}</p>
-        <dl class="facts">
-          <div><dt>Starts</dt><dd>{course.starts}</dd></div>
-          <div><dt>Length</dt><dd>{course.months} months, {course.classes} live classes</dd></div>
-          <div><dt>Classes</dt><dd>{site.classTime}</dd></div>
-          <div><dt>Includes</dt><dd>{course.highlights.map((h) => <span>{h}</span>)}</dd></div>
-        </dl>
-      </div>
-      <div>
-        <div class="video"><span class="todo">2-minute intro video</span></div>
-        <div class="price-bar">
-          <div>
-            <p class="price">{rupees(course.price)} <small>+ GST</small></p>
-            {pair && <p>Or take Nakshatra 1 + 2 together for {pairPrice} + GST</p>}
-          </div>
-          <a class="button" href="#bundle" data-pick={course.id}>Join {course.short}</a>
-        </div>
-      </div>
-    </div>
+  <p class="course-name">{course.name}</p>
+  <h2>{course.headline}</h2>
+  <p class="intro">{course.intro}</p>
+  <ul class="highlights">{course.highlights.map((h) => <li>{h}</li>)}</ul>
 
-    <section class="outcomes">
-      <h3>{course.outcomesTitle}</h3>
-      <ol>{course.outcomes.map((o) => <li><h4>{o.title}</h4><p>{o.text}</p></li>)}</ol>
-    </section>
+  <aside class="pricing" aria-label={`${course.name} price`}>
+    <p class="price">{rupees(course.price)} <small>+ GST</small></p>
+    <dl>
+      <div><dt>Starts</dt><dd>{course.starts}</dd></div>
+      <div><dt>Length</dt><dd>{course.months} months, {course.classes} live classes</dd></div>
+      <div><dt>Classes</dt><dd>{site.classTime}</dd></div>
+    </dl>
+    <p class="offer"><Text value={site.bundleOffer} /></p>
+    <a class="button" href="#bundle" data-pick={course.id}>Join {course.short}</a>
+  </aside>
 
-    <section class="people">
-      <div class="teacher">
-        <div class="photo"><span class="todo">Photo</span></div>
-        <div>
-          <h3>Taught by {site.teacher.name}</h3>
-          <p><Text value={site.teacher.years} /> of practice</p>
-          <p><Text value={site.teacher.journey} /></p>
-        </div>
-      </div>
-      {site.quotes.map((q) => <figure><blockquote><Text value={q.text} /></blockquote><figcaption><Text value={q.by} /></figcaption></figure>)}
-    </section>
-
-    <section class="join">
-      <div>
-        <h3>{course.joinTitle}</h3>
-        <p>Starts {course.starts}. {site.classTime}. {course.classes} live classes.</p>
-        <p class="price">{rupees(course.price)} <small>+ GST</small></p>
-        {course.priceNote && <p><Text value={course.priceNote} /></p>}
-        {pair
-          ? <p>Nakshatra 1 + 2 together: {pairPrice} + GST</p>
-          : <p>With Nakshatra Anatomy: <Text value={withMentorship ? rupees(withMentorship) : 'TODO: Bundle price'} /> + GST</p>}
-        <a class="button" href="#bundle" data-pick={course.id}>Join {course.short}</a>
-      </div>
-      <div>
-        {[...course.faq, ...site.sharedFaq].map((f, i) => (
-          <details open={i === 0}><summary>{f.q}</summary><p><Text value={f.a} /></p></details>
-        ))}
-        {course.next && <p class="next">{course.next}</p>}
-        <p class="whatsapp">Still unsure? {site.whatsappUrl
-          ? <a href={site.whatsappUrl}>Ask on WhatsApp</a>
-          : <Text value="TODO: WhatsApp link" />}</p>
-      </div>
-    </section>
-  </div>
+  <h3>{course.outcomesTitle}</h3>
+  <ul class="cards">{course.outcomes.map((o) => <li><h4>{o.title}</h4><p>{o.text}</p></li>)}</ul>
 </article>

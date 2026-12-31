@@ -8,9 +8,10 @@
     "starts": "6 March 2027",
     "months": 4,
     "classes": 32,
-    "highlights": ["Practice on real charts"],
+    "highlights": [
+      "Practice on real charts"
+    ],
     "price": 18000,
-    "priceNote": "TODO: Instalments?",
     "outcomesTitle": "In 4 months, you will",
     "outcomes": [
       { "title": "Know the building blocks", "text": "Planets, Rashis and Houses: what each one shows, how it acts, and where it plays out." },
@@ -18,12 +19,7 @@
       { "title": "Read any chart in 11 clear steps", "text": "Predict 1 month, 6 months, 1 year and 18 months ahead." },
       { "title": "Go deeper with Nakshatra and Navamsha", "text": "Read D1 with D9, calculate Navamsha on your fingertips, and judge whether a remedy will help." },
       { "title": "Complete a project", "text": "Put everything you learn in the course into one project of your own." }
-    ],
-    "joinTitle": "Join the 2027 batch",
-    "faq": [
-      { "q": "Do I need to know astrology already?", "a": "TODO: Can complete beginners join?" }
-    ],
-    "next": ""
+    ]
   },
   {
     "id": "nakshatra-1",
@@ -34,21 +30,19 @@
     "starts": "10 July 2027",
     "months": 4,
     "classes": 32,
-    "highlights": ["Modalities, groupings and padas", "Know your compromises or let-gos", "Remedies from the Puranas"],
+    "highlights": [
+      "Modalities, groupings and padas",
+      "Know your compromises or let-gos",
+      "Remedies from the Puranas"
+    ],
     "price": 7500,
-    "priceNote": "",
     "outcomesTitle": "By the end, you will",
     "outcomes": [
       { "title": "Know how a Nakshatra is built", "text": "Its modalities, the groupings, and the padas." },
       { "title": "See the Moon's journey", "text": "Its time in each lunar mansion, shown visually, and the Hiranyagarbha story behind the Nakshatras." },
       { "title": "Know your compromises or let-gos", "text": "Read each Nakshatra in one line: what it asks a person to compromise on, and what it asks them to let go." },
       { "title": "Apply it to real charts", "text": "Lagna Nakshatra and Lagna lord examples, planets in Nakshatras, and remedies from the Puranas." }
-    ],
-    "joinTitle": "Join Nakshatra Anatomy",
-    "faq": [
-      { "q": "Do I need to know astrology already?", "a": "TODO: Can complete beginners join, or is Mentorship needed first?" }
-    ],
-    "next": ""
+    ]
   },
   {
     "id": "nakshatra-2",
@@ -59,20 +53,18 @@
     "starts": "6 November 2027",
     "months": 6,
     "classes": 48,
-    "highlights": ["Theme, timing and prediction", "Byproduct of your soul journey", "Project work"],
+    "highlights": [
+      "Theme, timing and prediction",
+      "Byproduct of your soul journey",
+      "Project work"
+    ],
     "price": 18000,
-    "priceNote": "",
     "outcomesTitle": "By the end, you will",
     "outcomes": [
       { "title": "Find the theme of a life", "text": "Combine Jaimini karakas with Nakshatra karma to see what a life is about." },
       { "title": "Read planets in Nakshatras in depth", "text": "Mythology, theme, timing, and results house by house." },
       { "title": "Time and explain change", "text": "Navatara and special Taras, and why a person's psychology shifts when the Dasha and its lord's Nakshatra change." },
       { "title": "See the byproduct of your soul journey", "text": "D9 with the Nakshatra pada, Tithi in the 7th for relationships, a touch of Nakshatra Vastu and Prashna, and remedies by deity and Nakshatra lord." }
-    ],
-    "joinTitle": "Join Nakshatra in Practice",
-    "faq": [
-      { "q": "Do I need Nakshatra Anatomy first?", "a": "Yes. Nakshatra in Practice builds on Nakshatra Anatomy. Take Nakshatra Anatomy first, or join both together for ₹15,000 + GST." }
-    ],
-    "next": "Coming next, Nakshatra 3: When Karma hits you, that's when you see your own and others' reality. The unveiling of your true self."
+    ]
   }
 ]

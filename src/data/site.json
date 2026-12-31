@@ -12,15 +12,23 @@
     "name": "Kabir",
     "photo": "",
     "years": "TODO: X years",
-    "journey": "TODO: One line on the teacher's journey"
+    "journey": "TODO: One line on the teacher's journey",
+    "about": "TODO: About text, layout to follow the reference"
   },
   "quotes": [
     { "text": "TODO: Student quote 1", "by": "TODO: Name, city" },
     { "text": "TODO: Student quote 2", "by": "TODO: Name, city" }
   ],
-  "sharedFaq": [
+  "bundleOffer": "TODO: Bundle offer text",
+  "bundleIntro": "TODO: Bundling text",
+  "faq": [
+    { "q": "When do classes start, and at what time?", "schedule": true },
+    { "q": "Do I need to know astrology already?", "a": "TODO: Can complete beginners join Jyotish Mentorship and Nakshatra Anatomy?" },
+    { "q": "Do I need Nakshatra Anatomy before Nakshatra in Practice?", "a": "Yes. Nakshatra in Practice builds on Nakshatra Anatomy. Take Nakshatra Anatomy first, or join both together." },
     { "q": "What if I miss a class?", "a": "TODO: Are classes recorded, and for how long can students watch them?" },
-    { "q": "What language is it taught in?", "a": "TODO: Hindi, English or both" }
+    { "q": "What language is it taught in?", "a": "TODO: Hindi, English or both" },
+    { "q": "Can I pay in instalments?", "a": "TODO: Instalments?" },
+    { "q": "What comes after Nakshatra in Practice?", "a": "Nakshatra 3: When Karma hits you, that's when you see your own and others' reality. The unveiling of your true self." }
   ],
   "whatsappUrl": ""
 }

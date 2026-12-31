@@ -14,7 +14,7 @@ function show(id) {
     const on = tab.dataset.tab === id;
     tab.setAttribute('aria-selected', on);
     tab.tabIndex = on ? 0 : -1;
-    document.getElementById(tab.dataset.tab).hidden = !on;
+    document.getElementById(tab.dataset.tab).classList.toggle('active', on);
   }
 }
 // Bring the start of the course into view, but only if the reader has scrolled past it.

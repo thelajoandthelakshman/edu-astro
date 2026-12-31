@@ -10,6 +10,8 @@ import Sky from '../components/Sky.astro';
 import moonPhoto from '../assets/moon-small.webp';
 import Wheel from '../components/Wheel.astro';
 import CoursePanel from '../components/CoursePanel.astro';
+import Faq from '../components/Faq.astro';
+import Text from '../components/Text.astro';
 import { rupees } from '../lib/bundle.js';
 const slim = courses.map(({ id, name, short, price }) => ({ id, name, short, price }));
 ---
@@ -21,6 +23,7 @@ const slim = courses.map(({ id, name, short, price }) => ({ id, name, short, pri
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
     {site.draft && <meta name="robots" content="noindex" />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     {site.draft && <p class="draft">Draft preview. Dashed labels mark content still to come, and the introduction is draft copy.</p>}
@@ -68,14 +71,41 @@ const slim = courses.map(({ id, name, short, price }) => ({ id, name, short, pri
             <a class="stop stop-bundle" href="#bundle"><strong>Build your bundle now</strong><span>Take more than one course</span></a>
           </div>
         </div>
-        {courses.map((course) => <CoursePanel course={course} site={site} />)}
+        <div class="wrap panels">
+          {courses.map((course) => <CoursePanel course={course} site={site} />)}
+        </div>
+      </section>
+
+      <section class="intro-video" id="video">
+        <div class="wrap">
+          <h2>Watch the introduction</h2>
+          <div class="video"><span class="todo">2-minute intro video</span></div>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="wrap about-grid">
+          <div class="photo"><span class="todo">Photo</span></div>
+          <div>
+            <h2>Taught by {site.teacher.name}</h2>
+            <p><Text value={site.teacher.years} /> of practice</p>
+            <p><Text value={site.teacher.journey} /></p>
+            <p><Text value={site.teacher.about} /></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="quotes" aria-label="What students say">
+        <div class="wrap quotes-grid">
+          {site.quotes.map((q) => <figure><blockquote><Text value={q.text} /></blockquote><figcaption><Text value={q.by} /></figcaption></figure>)}
+        </div>
       </section>
 
       <section class="bundle" id="bundle">
         <div class="wrap bundle-grid">
           <div>
             <h2>Build your bundle now</h2>
-            <p>Pick the courses you want. The dates follow one another, so you can take them in order.</p>
+            <p><Text value={site.bundleIntro} /></p>
             <fieldset>
               <legend class="sr">Courses in your bundle</legend>
               {courses.map((c) => (
@@ -95,6 +125,8 @@ const slim = courses.map(({ id, name, short, price }) => ({ id, name, short, pri
           </div>
         </div>
       </section>
+
+      <Faq site={site} courses={courses} />
     </main>
 
     <footer><div class="wrap"><span class="brand">{site.name}</span><span>Night sky made with NASA star map data</span></div></footer>
@@ -103,6 +135,7 @@ const slim = courses.map(({ id, name, short, price }) => ({ id, name, short, pri
     <script>
       import '../lib/page.js';
       import '../lib/twinkle.js';
+      import '../lib/wheel.js';
     </script>
   </body>
 </html>
