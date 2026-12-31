@@ -1,0 +1,22 @@
+---
+// The 27 Nakshatras as a wheel around the Moon.
+const names = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+const step = 360 / names.length;
+---
+<svg class="wheel" viewBox="-400 -400 800 800" role="img" aria-label="The 27 Nakshatras arranged in a wheel around the Moon">
+  <g class="wheel-ring">
+    <circle r="392" /><circle r="236" />
+    {names.map((n, i) => {
+      const a = i * step - 180;
+      const flip = a < -90 || a > 90;
+      return (
+        <g transform={`rotate(${a})`}>
+          <line x1="236" x2="392" transform={`rotate(${step / 2})`} />
+          <text x={flip ? -252 : 252} dy="0.32em" text-anchor={flip ? 'end' : 'start'} transform={flip ? 'rotate(180)' : undefined}>{n}</text>
+        </g>
+      );
+    })}
+  </g>
+  <circle class="wheel-moon" r="150" />
+  <g class="wheel-maria"><circle cx="-48" cy="-42" r="40" /><circle cx="22" cy="-62" r="26" /><circle cx="-62" cy="34" r="28" /><circle cx="46" cy="6" r="20" /><circle cx="18" cy="74" r="15" /></g>
+</svg>

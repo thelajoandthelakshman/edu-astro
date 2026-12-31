@@ -1,0 +1,9 @@
+---
+// A waxing Moon. lit runs from 0 (new) to 1 (full).
+import { moonPath } from '../lib/moon.js';
+const { lit, size = 44 } = Astro.props;
+---
+<svg class="moon" width={size} height={size} viewBox="-22 -22 44 44" aria-hidden="true">
+  <circle class="moon-dark" r="20" />
+  <path class="moon-lit" d={moonPath(lit)} />
+</svg>

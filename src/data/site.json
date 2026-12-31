@@ -1,0 +1,25 @@
+{
+  "draft": true,
+  "name": "Edu-Astro",
+  "title": "Edu-Astro: live Vedic astrology courses in 2027",
+  "description": "Three live Vedic astrology courses in 2027: Jyotish Mentorship, Nakshatra Anatomy and Nakshatra in Practice.",
+  "headline": "Learn Vedic astrology in the order it makes sense.",
+  "intro": "Edu-Astro teaches Jyotish live, on weekends, with real charts. Three courses are coming in 2027: start with how a chart works, learn how the Nakshatras are built, then predict with them.",
+  "teacherLine": "Taught live by Kabir sir.",
+  "classTime": "Weekends, 8 to 10 pm IST",
+  "teacher": {
+    "name": "Kabir",
+    "photo": "",
+    "years": "TODO: X years",
+    "journey": "TODO: One line on the teacher's journey"
+  },
+  "quotes": [
+    { "text": "TODO: Student quote 1", "by": "TODO: Name, city" },
+    { "text": "TODO: Student quote 2", "by": "TODO: Name, city" }
+  ],
+  "sharedFaq": [
+    { "q": "What if I miss a class?", "a": "TODO: Are classes recorded, and for how long can students watch them?" },
+    { "q": "What language is it taught in?", "a": "TODO: Hindi, English or both" }
+  ],
+  "whatsappUrl": ""
+}

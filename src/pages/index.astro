@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '../styles/global.css';
+import site from '../data/site.json';
+import courses from '../data/courses.json';
+import bundles from '../data/bundles.json';
+import Moon from '../components/Moon.astro';
+import Wheel from '../components/Wheel.astro';
+import CoursePanel from '../components/CoursePanel.astro';
+import { rupees } from '../lib/bundle.js';
+const slim = courses.map(({ id, name, short, price }) => ({ id, name, short, price }));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    {site.draft && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    {site.draft && <p class="draft">Draft preview. Dashed labels mark content still to come, and the introduction is draft copy.</p>}
+    <div class="hero">
+      <header class="wrap">
+        <a class="brand" href="#top" id="top">{site.name}</a>
+        <nav aria-label="Main">
+          <a href="#path">Learning path</a>
+          <a href="#bundle">Build your bundle</a>
+        </nav>
+      </header>
+      <div class="wrap hero-body">
+        <div class="hero-text">
+          <h1>{site.headline}</h1>
+          <p>{site.intro}</p>
+          <p class="teacher-line">{site.teacherLine}</p>
+          <a class="button" href="#path">See the learning path</a>
+        </div>
+        <Wheel />
+      </div>
+    </div>
+
+    <main>
+      <section class="path" id="path">
+        <div class="wrap path-head">
+          <h2>Three courses in 2027, one learning path</h2>
+          <p>Choose a course to see what you will learn, when it runs and what it costs.</p>
+        </div>
+        <div class="bar">
+          <div class="wrap bar-row">
+            <div class="tabs" style={`grid-template-columns:${courses.map((c) => c.months + 'fr').join(' ')}`}>
+              {courses.map((c, i) => (
+                <a class="stop" href={`#${c.id}`} id={`tab-${c.id}`} data-tab={c.id}>
+                  <Moon lit={(i + 1) / courses.length} />
+                  <strong>{c.name}</strong>
+                  <span>{i === 0 ? 'Start here, ' : ''}{c.starts}</span>
+                </a>
+              ))}
+            </div>
+            <a class="stop stop-bundle" href="#bundle"><strong>Build your bundle now</strong><span>Take more than one course</span></a>
+          </div>
+        </div>
+        {courses.map((course) => <CoursePanel course={course} site={site} />)}
+      </section>
+
+      <section class="bundle" id="bundle">
+        <div class="wrap bundle-grid">
+          <div>
+            <h2>Build your bundle now</h2>
+            <p>Pick the courses you want. The dates follow one another, so you can take them in order.</p>
+            <fieldset>
+              <legend class="sr">Courses in your bundle</legend>
+              {courses.map((c) => (
+                <label>
+                  <input type="checkbox" name="course" id={`pick-${c.id}`} value={c.id} />
+                  <span class="pick-name">{c.name}<small>Starts {c.starts}, {c.months} months</small></span>
+                  <span class="pick-price">{rupees(c.price)}</span>
+                </label>
+              ))}
+            </fieldset>
+          </div>
+          <div class="summary">
+            <Moon lit={0} size={120} />
+            <div id="summary-text" aria-live="polite"></div>
+            <button class="button" id="checkout" type="button" disabled>Continue to ClassPlus</button>
+            <p id="checkout-note" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer><div class="wrap"><span class="brand">{site.name}</span><span>Live Vedic astrology courses, 2027</span></div></footer>
+
+    <script type="application/json" id="course-data" set:html={JSON.stringify({ courses: slim, bundles })} />
+    <script>
+      import '../lib/page.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+---
+// Prints a value from the data files. Anything starting with "TODO:" shows as a dashed placeholder.
+const { value } = Astro.props;
+const todo = typeof value === 'string' && value.startsWith('TODO:');
+---
+{todo ? <span class="todo">{value.slice(5).trim()}</span> : value}
