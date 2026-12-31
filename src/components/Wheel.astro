@@ -13,16 +13,16 @@ const step = 360 / names.length;
       return (
         <g transform={`rotate(${a})`} data-angle={a}>
           <line x1="236" x2="392" transform={`rotate(${step / 2})`} />
-          <text x={flip ? -252 : 252} dy="0.32em" text-anchor={flip ? 'end' : 'start'} transform={flip ? 'rotate(180)' : undefined}>{n}</text>
+          <text x={flip ? -262 : 262} dy="0.32em" text-anchor={flip ? 'end' : 'start'} transform={flip ? 'rotate(180)' : undefined}>{n}</text>
         </g>
       );
     })}
   </g>
   <radialGradient id="moonlight">
-    <stop offset="0.52" stop-color="#fff3d6" stop-opacity="0.5" />
-    <stop offset="0.66" stop-color="#e9dcc4" stop-opacity="0.16" />
+    <stop offset="0.455" stop-color="#fff3d6" stop-opacity="0.5" />
+    <stop offset="0.6" stop-color="#e9dcc4" stop-opacity="0.16" />
     <stop offset="1" stop-color="#cfc6e0" stop-opacity="0" />
   </radialGradient>
   <circle r="395" fill="url(#moonlight)" />
-  <image href={photo.src} x="-212" y="-212" width="424" height="424" />
+  <image href={photo.src} x="-185" y="-185" width="370" height="370" />
 </svg>

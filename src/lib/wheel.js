@@ -17,7 +17,7 @@ function draw() {
   for (const { angle, text } of spokes) {
     const across = Math.cos(((angle + turn) * Math.PI) / 180);
     const flip = across < 0;
-    text.setAttribute('x', flip ? -252 : 252);
+    text.setAttribute('x', flip ? -262 : 262);
     text.setAttribute('text-anchor', flip ? 'end' : 'start');
     text.setAttribute('transform', flip ? 'rotate(180)' : '');
     text.style.opacity = Math.min(1, Math.abs(across) * 9);
