@@ -38,25 +38,30 @@ a { color: inherit; text-underline-offset: 4px; }
 .price small { font: 500 16px var(--sans); }
 .draft { background: #f3e6c6; color: #5d4712; font-size: 15px; padding: 8px 24px; text-align: center; }
 .moon-dark { fill: var(--dusk); }
-.moon-lit { fill: var(--gold); }
 
 /* Introduction */
-.hero { background: var(--night); color: #fff; overflow: clip; }
-.hero header { display: flex; justify-content: space-between; align-items: center; padding-block: 24px; position: relative; z-index: 1; }
-.brand { font: 600 28px/1 var(--serif); text-decoration: none; }
-nav { display: flex; gap: 32px; }
-nav a { text-decoration: none; padding-block: 8px; }
+.hero { position: relative; background: #100e26; color: #fff; overflow: clip; }
+.sky { position: absolute; inset: 0; }
+.sky img, .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero header { position: relative; z-index: 1; border-bottom: 1px solid #ffffff2e; }
+.hero header .wrap { display: flex; justify-content: space-between; align-items: center; height: 92px; }
+.logo { display: flex; align-items: center; gap: 14px; font: 600 34px/1 var(--serif); text-decoration: none; }
+.brand { font: 600 28px/1 var(--serif); }
+nav { display: flex; align-items: center; gap: 36px; font-weight: 500; }
+nav a { text-decoration: none; padding-block: 12px; }
 nav a:hover { text-decoration: underline; }
-.hero-body { position: relative; min-height: 660px; display: flex; align-items: center; padding-block: 0 40px; }
+nav .nav-bundle { border: 1.5px solid var(--gold); border-radius: 8px; padding: 12px 22px; background: #100e26; color: var(--gold); }
+nav .nav-bundle:hover { background: var(--gold); color: var(--night); text-decoration: none; }
+.hero-body { position: relative; min-height: 720px; display: flex; align-items: center; }
 .hero-text { width: min(540px, 48%); position: relative; z-index: 1; }
-.hero-text p { color: var(--soft-dark); font-size: 19px; margin-top: 24px; }
+/* Quietens the stars behind the words so they stay easy to read. */
+.hero-text::before { content: ''; position: absolute; z-index: -1; inset: -90px -110px; background: radial-gradient(closest-side, #100e26e0 55%, #100e2600); }
+.hero-text p { color: #dcd8ea; font-size: 19px; margin-top: 24px; }
 .hero-text .teacher-line { color: #fff; margin-top: 16px; }
 .hero-text .button { margin-top: 32px; }
-.wheel { position: absolute; width: min(660px, 50vw); right: -40px; top: 50%; translate: 0 -54%; }
-.wheel-ring circle, .wheel-ring line { fill: none; stroke: var(--line-dark); stroke-width: 1.2; }
-.wheel text { font: 600 19px var(--serif); fill: #ded9ee; }
-.wheel-moon { fill: var(--gold); }
-.wheel-maria { fill: #d3b266; }
+.wheel { position: absolute; width: min(660px, 50vw); right: -40px; top: 50%; translate: 0 -50%; }
+.wheel-ring circle, .wheel-ring line { fill: none; stroke: #ffffff52; stroke-width: 1.2; }
+.wheel text { font: 600 19px var(--serif); fill: #fff; }
 @media (prefers-reduced-motion: no-preference) {
   .wheel-ring { animation: settle 1.8s cubic-bezier(0.16, 0.8, 0.24, 1) both; }
   @keyframes settle { from { rotate: -40deg; } }

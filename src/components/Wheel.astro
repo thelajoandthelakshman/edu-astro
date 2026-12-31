@@ -1,5 +1,6 @@
 ---
 // The 27 Nakshatras as a wheel around the Moon.
+import photo from '../assets/moon.webp';
 const names = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
 const step = 360 / names.length;
 ---
@@ -17,6 +18,5 @@ const step = 360 / names.length;
       );
     })}
   </g>
-  <circle class="wheel-moon" r="150" />
-  <g class="wheel-maria"><circle cx="-48" cy="-42" r="40" /><circle cx="22" cy="-62" r="26" /><circle cx="-62" cy="34" r="28" /><circle cx="46" cy="6" r="20" /><circle cx="18" cy="74" r="15" /></g>
+  <image href={photo.src} x="-165" y="-165" width="330" height="330" />
 </svg>

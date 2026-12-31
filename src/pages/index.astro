@@ -6,6 +6,8 @@ import site from '../data/site.json';
 import courses from '../data/courses.json';
 import bundles from '../data/bundles.json';
 import Moon from '../components/Moon.astro';
+import Sky from '../components/Sky.astro';
+import moonPhoto from '../assets/moon-small.webp';
 import Wheel from '../components/Wheel.astro';
 import CoursePanel from '../components/CoursePanel.astro';
 import { rupees } from '../lib/bundle.js';
@@ -23,12 +25,17 @@ const slim = courses.map(({ id, name, short, price }) => ({ id, name, short, pri
   <body>
     {site.draft && <p class="draft">Draft preview. Dashed labels mark content still to come, and the introduction is draft copy.</p>}
     <div class="hero">
-      <header class="wrap">
-        <a class="brand" href="#top" id="top">{site.name}</a>
-        <nav aria-label="Main">
-          <a href="#path">Learning path</a>
-          <a href="#bundle">Build your bundle</a>
-        </nav>
+      <Sky />
+      <header id="top">
+        <div class="wrap">
+          <a class="logo" href="#top" aria-label={`${site.name} home`}>
+            {site.logo ? <img src={site.logo} alt="" height="48" /> : <><img src={moonPhoto.src} alt="" width="40" height="40" /><span>{site.name}</span></>}
+          </a>
+          <nav aria-label="Main">
+            <a href="#path">Learning path</a>
+            <a class="nav-bundle" href="#bundle">Build your bundle</a>
+          </nav>
+        </div>
       </header>
       <div class="wrap hero-body">
         <div class="hero-text">
@@ -52,7 +59,7 @@ const slim = courses.map(({ id, name, short, price }) => ({ id, name, short, pri
             <div class="tabs" style={`grid-template-columns:${courses.map((c) => c.months + 'fr').join(' ')}`}>
               {courses.map((c, i) => (
                 <a class="stop" href={`#${c.id}`} id={`tab-${c.id}`} data-tab={c.id}>
-                  <Moon lit={(i + 1) / courses.length} />
+                  <Moon lit={(i + 1) / courses.length} id={c.id} />
                   <strong>{c.name}</strong>
                   <span>{i === 0 ? 'Start here, ' : ''}{c.starts}</span>
                 </a>
@@ -81,7 +88,7 @@ const slim = courses.map(({ id, name, short, price }) => ({ id, name, short, pri
             </fieldset>
           </div>
           <div class="summary">
-            <Moon lit={0} size={120} />
+            <Moon lit={0} size={120} id="bundle" />
             <div id="summary-text" aria-live="polite"></div>
             <button class="button" id="checkout" type="button" disabled>Continue to ClassPlus</button>
             <p id="checkout-note" role="status"></p>
@@ -90,11 +97,12 @@ const slim = courses.map(({ id, name, short, price }) => ({ id, name, short, pri
       </section>
     </main>
 
-    <footer><div class="wrap"><span class="brand">{site.name}</span><span>Live Vedic astrology courses, 2027</span></div></footer>
+    <footer><div class="wrap"><span class="brand">{site.name}</span><span>Night sky made with NASA star map data</span></div></footer>
 
     <script type="application/json" id="course-data" set:html={JSON.stringify({ courses: slim, bundles })} />
     <script>
       import '../lib/page.js';
+      import '../lib/twinkle.js';
     </script>
   </body>
 </html>
