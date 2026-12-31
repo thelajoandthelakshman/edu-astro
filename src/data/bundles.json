@@ -1,0 +1,5 @@
+[
+  { "courses": ["mentorship", "nakshatra-1"], "price": null },
+  { "courses": ["nakshatra-1", "nakshatra-2"], "price": 15000 },
+  { "courses": ["mentorship", "nakshatra-1", "nakshatra-2"], "price": null }
+]

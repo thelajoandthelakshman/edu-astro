@@ -1,0 +1,9 @@
+---
+// The real night sky towards the centre of the Milky Way. The brightest stars are redrawn on a canvas so they can twinkle.
+import sky from '../assets/sky.webp';
+import stars from '../data/stars.json';
+---
+<div class="sky" aria-hidden="true">
+  <img src={sky.src} width={sky.width} height={sky.height} alt="" fetchpriority="high" />
+  <canvas id="twinkle" data-stars={JSON.stringify(stars)} data-ratio={sky.width / sky.height}></canvas>
+</div>

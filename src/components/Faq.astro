@@ -1,0 +1,28 @@
+---
+import Text from './Text.astro';
+const { site, courses } = Astro.props;
+---
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <h2>Questions before you join</h2>
+      <p>Still unsure? {site.whatsappUrl
+        ? <a href={site.whatsappUrl}>Ask on WhatsApp</a>
+        : <Text value="TODO: WhatsApp link" />}</p>
+    </div>
+    <div>
+      {site.faq.map((f, i) => (
+        <details open={i === 0}>
+          <summary>{f.q}</summary>
+          {f.schedule
+            ? <table>
+                <thead><tr><th>Course</th><th>Starts</th><th>Classes</th></tr></thead>
+                <tbody>{courses.map((c) => <tr><th scope="row">{c.name}</th><td>{c.starts}</td><td>{c.classes} live classes</td></tr>)}</tbody>
+                <caption>All classes: {site.classTime}</caption>
+              </table>
+            : <p><Text value={f.a} /></p>}
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

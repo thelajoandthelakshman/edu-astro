@@ -1,0 +1,28 @@
+---
+// The 27 Nakshatras as a wheel around the Moon. P. is Purva and U. is Uttara. src/lib/wheel.js turns it.
+import photo from '../assets/moon.webp';
+const names = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','P. Phalguni','U. Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','P. Ashadha','U. Ashadha','Shravana','Dhanishta','Shatabhisha','P. Bhadrapada','U. Bhadrapada','Revati'];
+const step = 360 / names.length;
+---
+<svg class="wheel" viewBox="-400 -400 800 800" role="img" aria-label="The 27 Nakshatras arranged in a wheel around the Moon">
+  <g class="wheel-ring">
+    <circle r="392" /><circle r="236" />
+    {names.map((n, i) => {
+      const a = i * step - 180;
+      const flip = a < -90 || a > 90;
+      return (
+        <g transform={`rotate(${a})`} data-angle={a}>
+          <line x1="236" x2="392" transform={`rotate(${step / 2})`} />
+          <text x={flip ? -262 : 262} dy="0.32em" text-anchor={flip ? 'end' : 'start'} transform={flip ? 'rotate(180)' : undefined}>{n}</text>
+        </g>
+      );
+    })}
+  </g>
+  <radialGradient id="moonlight">
+    <stop offset="0.455" stop-color="#fff3d6" stop-opacity="0.5" />
+    <stop offset="0.6" stop-color="#e9dcc4" stop-opacity="0.16" />
+    <stop offset="1" stop-color="#cfc6e0" stop-opacity="0" />
+  </radialGradient>
+  <circle r="395" fill="url(#moonlight)" />
+  <image href={photo.src} x="-185" y="-185" width="370" height="370" />
+</svg>

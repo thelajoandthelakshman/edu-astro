@@ -1,0 +1,27 @@
+---
+// One course. Every block is a row in a grid shared by all three courses,
+// so switching tabs never moves anything (see "One course" in global.css).
+import Text from './Text.astro';
+import { rupees } from '../lib/bundle.js';
+const { course, site } = Astro.props;
+---
+<article class="panel" id={course.id} aria-labelledby={`tab-${course.id}`}>
+  <p class="course-name">{course.name}</p>
+  <h2>{course.headline}</h2>
+  <p class="intro">{course.intro}</p>
+  <ul class="highlights">{course.highlights.map((h) => <li>{h}</li>)}</ul>
+
+  <aside class="pricing" aria-label={`${course.name} price`}>
+    <p class="price">{rupees(course.price)} <small>+ GST</small></p>
+    <dl>
+      <div><dt>Starts</dt><dd>{course.starts}</dd></div>
+      <div><dt>Length</dt><dd>{course.months} months, {course.classes} live classes</dd></div>
+      <div><dt>Classes</dt><dd>{site.classTime}</dd></div>
+    </dl>
+    <p class="offer"><Text value={site.bundleOffer} /></p>
+    <a class="button" href="#bundle" data-pick={course.id}>Join {course.short}</a>
+  </aside>
+
+  <h3>{course.outcomesTitle}</h3>
+  <ul class="cards">{course.outcomes.map((o) => <li><h4>{o.title}</h4><p>{o.text}</p></li>)}</ul>
+</article>
