@@ -18,5 +18,11 @@ const step = 360 / names.length;
       );
     })}
   </g>
-  <image href={photo.src} x="-165" y="-165" width="330" height="330" />
+  <radialGradient id="moonlight">
+    <stop offset="0.52" stop-color="#fff3d6" stop-opacity="0.5" />
+    <stop offset="0.66" stop-color="#e9dcc4" stop-opacity="0.16" />
+    <stop offset="1" stop-color="#cfc6e0" stop-opacity="0" />
+  </radialGradient>
+  <circle r="395" fill="url(#moonlight)" />
+  <image href={photo.src} x="-212" y="-212" width="424" height="424" />
 </svg>
